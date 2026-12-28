@@ -1,0 +1,17 @@
+@font-face { font-family: Gabarito; src: url(../fontes/gabarito.ttf); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Yeseva; src: url(../fontes/yeseva.ttf); font-display: swap; }
+:root { --bordo: #4a0d22; --creme: #fff6f0; --ouro: #ffc65c; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bordo); color: var(--creme); font: 1.0625rem/1.65 Gabarito, system-ui, sans-serif; }
+img { display: block; }
+a { color: var(--ouro); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid var(--ouro); outline-offset: 4px; }
+h1, h2 { font-family: Yeseva, serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 64rem; margin: 0 auto; padding: .75rem 1.25rem; }
+.topo img { width: 190px; height: auto; }
+main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); margin-bottom: .75rem; }
+h2 { font-size: 1.5rem; color: var(--ouro); margin: 2.25rem 0 .5rem; }
+p + p, ul + p { margin-top: .75rem; }
+ul { margin-top: .5rem; padding-left: 1.25rem; }
+li + li { margin-top: .35rem; }
