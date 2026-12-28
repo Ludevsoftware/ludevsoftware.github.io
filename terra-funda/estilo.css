@@ -1,0 +1,51 @@
+@font-face { font-family: Gabarito; src: url(../fontes/gabarito.ttf); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Jersey; src: url(../fontes/jersey.ttf); font-display: swap; }
+:root { --noite: #24121b; --creme: #fffae2; --sol: #ffcf6a; --folha: #8ed45c; --agua: #14384f; --px: 2; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--noite); }
+body { color: var(--creme); font: 1.0625rem/1.65 Gabarito, system-ui, sans-serif; }
+img { image-rendering: pixelated; display: block; }
+a { color: var(--sol); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--sol); outline-offset: 4px; }
+h1, h2, h3 { font-family: Jersey, system-ui; font-weight: 400; line-height: 1; text-wrap: balance; }
+.meio { width: min(64rem, 100%); margin: 0 auto; padding: 0 1.25rem; }
+
+.topo { background: var(--noite); }
+.topo .meio { display: flex; align-items: center; justify-content: space-between; padding-block: .75rem; }
+.marca img { width: 190px; height: auto; image-rendering: auto; }
+
+.sitio { height: calc(216px * var(--px)); background: #584f8a url(img/sitio.png) 47% bottom / calc(1000px * var(--px)) auto; image-rendering: pixelated; }
+.sitio h1 { padding-top: calc(12px * var(--px)); font-size: clamp(3.5rem, 11vw, 7rem); text-align: center; color: var(--creme); text-shadow: 0 .05em 0 #3e2428, .04em .05em 0 #3e2428, -.04em .05em 0 #3e2428; }
+
+.terra { background: url(img/terra.png) center top / calc(512px * var(--px)) 100%; image-rendering: pixelated; }
+.chamada { padding: 3.5rem 0 4rem; max-width: 38rem; }
+.chamada p { font-size: 1.25rem; line-height: 1.55; }
+.chamada p + p { margin-top: 1rem; font-size: 1.0625rem; }
+.painel { background: rgb(24 13 20 / .86); padding: 1.75rem; }
+.partes { list-style: none; padding: 0; display: grid; gap: 2.5rem; }
+.partes li { display: grid; grid-template-columns: 96px 1fr; gap: 1.5rem; align-items: center; }
+.partes img { justify-self: center; }
+.partes h3 { font-size: 2rem; color: var(--sol); margin-bottom: .4rem; }
+.partes .painel { max-width: 34rem; }
+.fundo-terra { padding: 1rem 0 6rem; }
+
+.agua { background: url(img/agua1.png) 0 0 / calc(128px * var(--px)) auto; image-rendering: pixelated; border-top: calc(2px * var(--px)) solid #70bed0; animation: onda 1.8s step-end infinite; }
+@keyframes onda { 25% { background-image: url(img/agua2.png); } 50% { background-image: url(img/agua3.png); } 75% { background-image: url(img/agua4.png); } }
+.agua .meio { padding-block: 4rem 2rem; }
+.agua .painel { background: rgb(10 26 40 / .88); max-width: 38rem; }
+.agua h2 { font-size: 2.75rem; margin-bottom: .75rem; }
+.agua p + p { margin-top: .75rem; }
+.mail { font-size: 1.25rem; overflow-wrap: anywhere; }
+footer { margin-top: 4rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .95rem; background: rgb(10 26 40 / .88); padding: .75rem 1.25rem; }
+
+.papel { padding-block: 3rem 5rem; max-width: 44rem; }
+.papel h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: .5rem; }
+.papel h2 { font-size: 1.9rem; color: var(--sol); margin: 2.25rem 0 .5rem; }
+.papel p + p { margin-top: .75rem; }
+
+@media (min-width: 44rem) {
+  :root { --px: 3; }
+  .partes li:nth-child(2) { margin-left: 8rem; }
+  .partes li:nth-child(3) { margin-left: 16rem; }
+}
+@media (prefers-reduced-motion: reduce) { .agua { animation: none; } }
